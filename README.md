@@ -8,31 +8,26 @@ EdgeBank 记住用户曾经交互过的目标。如果再记住一种共引结�
 
 [数据准备](data/README.md) · [主实验参数](configs/experiments.json) · [参考指标](configs/expected.csv) · [依赖与来源](THIRD_PARTY_NOTICES.md)
 
-## 快速运行
+## 八个数据集的测试 MRR
 
-在仓库根目录操作，推荐使用 Python 3.10。初次运行先核对配置和任务清单，这两条命令只使用 Python 标准库。
+单位为 %，数值越高越好。每行的最高分用粗体标出，`-` 表示该方法在该数据集上没有实验结果。
 
-```bash
-python verify.py
-python reproduce.py main --datasets YouTube --dry-run
-```
+| 数据集 | EdgeBank | CoCitationMemory | CoCitationCount | CRAFT | 冻结版 CoCRAFT | 重新训练版 CoCRAFT |
+|---|---:|---:|---:|---:|---:|---:|
+| Taobao | 20.277 | 61.781 | 59.820 | 67.106 | **74.527** | 72.354 |
+| Yelp | 9.766 | 63.848 | 64.177 | 71.085 | **73.406** | 72.950 |
+| YouTube | 1.952 | 41.584 | 60.741 | 56.182 | **61.994** | 60.642 |
+| Patent | 1.961 | 61.859 | 61.700 | 6.506 | 62.892 | **63.053** |
+| GoogleLocal | 1.960 | 52.207 | 51.338 | **59.022** | - | - |
+| ML-20M | 1.817 | 24.042 | 19.653 | **33.984** | - | - |
+| Flickr | 1.958 | **65.092** | 59.748 | 61.760 | - | - |
+| WikiLink | 1.961 | **76.919** | 71.248 | 74.440 | - | - |
 
-按[数据说明](data/README.md)准备 YouTube，安装 CPU 依赖。两种共引方法会在首次执行时编译 C++17 与 OpenMP 内核。Windows 使用可调用 `cl.exe` 的 x64 开发者终端，Linux 使用 g++。
+CRAFT 列的前四行使用 RTX 4090 上的主实验结果，冻结版 CoCRAFT 复用相应的 CRAFT 权重。后四行使用 A100 上的基线结果。[参考表](configs/expected.csv)分别以 `CRAFT` 和 `CRAFT-archive` 标记这两次实验，并保留全部 44 条记录。
 
-```bash
-python -m pip install -r requirements-cpu.txt
-python verify.py --data YouTube
-python evaluate.py EdgeBank YouTube --limit 512
-python reproduce.py cpu --datasets YouTube
-```
+## 环境配置
 
-`--limit 512` 只检查前 512 个测试查询。最后一条命令对三个无参数方法执行完整测试，验证逐查询排名的 SHA-256，并生成 `runs/summary-cpu-YouTube.csv`。
-
-## 训练与评测
-
-### 1. 安装神经模型环境
-
-需要 Git、C++ 编译器、NVIDIA GPU 和 CUDA 工具链。主实验使用 Python 3.10.21、Jittor 1.3.11.0、JittorGeometric 2.0.0、RTX 4090 和 CUDA 11.2。[完整依赖文件](requirements.txt)固定了上游提交。
+六种方法共用 [requirements.txt](requirements.txt)。在仓库根目录安装依赖，需先安装 Git。两种共引方法首次运行时会编译 C++17 和 OpenMP 内核。Windows 使用可调用 `cl.exe` 的 x64 开发者终端，Linux 使用 g++。
 
 ```bash
 conda create -n cocraft python=3.10 -y
@@ -40,12 +35,35 @@ conda activate cocraft
 python -X utf8 -m pip install -r requirements.txt
 ```
 
-Windows 首次运行前在 PowerShell 中执行下面两条命令。准备脚本仅处理仓库内 `.runtime/` 的 Jittor 副本，适配 MSVC 和显存统计。Linux 使用原生 Jittor，跳过这一步。
+训练和评测 CRAFT 与 CoCRAFT 还需要 NVIDIA GPU 和 CUDA 工具链。主实验使用 Python 3.10.21、Jittor 1.3.11.0、JittorGeometric 2.0.0、RTX 4090 和 CUDA 11.2。
+
+在 Windows 上首次运行神经模型前，请在 PowerShell 中执行下面两条命令。准备脚本仅处理仓库内 `.runtime/` 的 Jittor 副本，适配 MSVC 和显存统计。Linux 使用原生 Jittor，跳过这一步。
 
 ```powershell
 $env:PYTHONUTF8 = "1"
 python scripts/prepare_windows.py
 ```
+
+## 训练与评测
+
+### 1. 快速运行
+
+先核对实验配置和任务清单。以下两条命令只使用 Python 标准库，无需数据集。
+
+```bash
+python verify.py
+python reproduce.py main --datasets YouTube --dry-run
+```
+
+按[数据说明](data/README.md)准备 YouTube，再运行三个无参数方法。
+
+```bash
+python verify.py --data YouTube
+python evaluate.py EdgeBank YouTube --limit 512
+python reproduce.py cpu --datasets YouTube
+```
+
+`--limit 512` 只检查前 512 个测试查询。最后一条命令对三个无参数方法执行完整测试，验证逐查询排名的 SHA-256，并生成 `runs/summary-cpu-YouTube.csv`。
 
 ### 2. 按方法复现
 
@@ -120,18 +138,6 @@ python scripts/archive/reproduce.py --seeds 0 --model-config paper --epochs 100 
 [CoCRAFT](Models/CoCRAFT/model.py) 在 softmax 前对有效位置加入 $\beta\log(1+100P_{vj})$，在最终分数上加入 $\lambda\log(1+100\sum_j w_j P_{vj})$。当 $H>0$ 时，$w_j=2^{-a_j/H}$，$a_j$ 为距最近一次交互的位置数。$H=0$ 表示不衰减。比例 100 使 0.01 的共引强度映射到 $\log 2$。
 
 [验证选择](Models/CoCRAFT/selection.py) 在首个测试时刻之前等距采样至多 16,384 条验证查询。每条从训练目的节点中抽取 100 个互异负例并排除正例。比较 294 组配置，按验证 MRR 选择 $\beta,\lambda,H$。主实验中，Taobao、Yelp、YouTube 和 Patent 对应的三元组分别为 $(1,4,4)$、$(0,1,4)$、$(0,1,16)$ 和 $(2,8,0)$。
-
-## 核对主实验
-
-[参考表](configs/expected.csv)记录 44 组完整实验的查询数、测试 MRR，以及三个无参数方法的排名摘要。下表采用四个主数据集的测试 MRR，单位为百分数。宏平均对数据集等权。神经模型在不同硬件上重新训练时可能出现差异。
-
-| 数据集 | EdgeBank | CoCitationMemory | CoCitationCount | CRAFT | 冻结版 CoCRAFT | 重新训练版 CoCRAFT |
-|---|---:|---:|---:|---:|---:|---:|
-| Taobao | 20.277 | 61.781 | 59.820 | 67.106 | **74.527** | 72.354 |
-| Yelp | 9.766 | 63.848 | 64.177 | 71.085 | **73.406** | 72.950 |
-| YouTube | 1.952 | 41.584 | 60.741 | 56.182 | **61.994** | 60.642 |
-| Patent | 1.961 | 61.859 | 61.700 | 6.506 | 62.892 | **63.053** |
-| 宏平均 | 8.489 | 57.268 | 61.609 | 50.220 | **68.205** | 67.250 |
 
 ## 测试
 

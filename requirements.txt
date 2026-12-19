@@ -1,7 +1,9 @@
-# Python 3.10. Use UTF-8 when building the upstream package on Windows.
-jittor==1.3.11.0
+# Python 3.10. Shared data loading, evaluation and CPU baselines.
 numpy==1.26.4
 pandas==2.2.3
+
+# CRAFT and CoCRAFT training and inference.
+jittor==1.3.11.0
 scipy==1.15.1
 scikit-learn==1.7.1
 tqdm==4.66.4
