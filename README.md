@@ -124,7 +124,7 @@ python scripts/archive/reproduce.py --seeds 0 --model-config paper --epochs 100 
 
 整个流程只使用查询时刻之前的边。同一时间戳内先预测，再更新历史。对每个查询，用课程提供的 100 个负例和 1 个正例进行排序，并列分数采用平均名次。测试 MRR 取各查询倒数名次的平均值。
 
-令 $u$ 为查询源，$h_j$ 为第 $j$ 个历史邻居，$v$ 为候选。共引证据来自 $h_j\leftarrow x\rightarrow v$。令 $I(a)$ 为排除 $u$ 的去重入邻居集合，$d_a=|I(a)|$。当 $h_j=v$ 时该位置贡献为 0，其余位置的共同来源数为 $C_{vj}=|I(h_j)\cap I(v)|$。
+令 $u$ 为查询源， $h_j$ 为第 $j$ 个历史邻居， $v$ 为候选。共引证据来自 $h_j\leftarrow x\rightarrow v$。令 $I(a)$ 为排除 $u$ 的去重入邻居集合， $d_a=|I(a)|$。当 $h_j=v$ 时该位置贡献为 0，其余位置的共同来源数为 $C_{vj}=|I(h_j)\cap I(v)|$。
 
 | 方法 | 计算方式 |
 |---|---|
@@ -135,9 +135,9 @@ python scripts/archive/reproduce.py --seeds 0 --model-config paper --epochs 100 
 | [冻结版 CoCRAFT](Models/CoCRAFT/experiment.py) | 复用原版权重，在验证集选择共引系数 |
 | [重新训练版 CoCRAFT](Models/CoCRAFT/scratch.py) | 固定共引系数，让共引项参与训练与预测 |
 
-[CoCRAFT](Models/CoCRAFT/model.py) 在 softmax 前对有效位置加入 $\beta\log(1+100P_{vj})$，在最终分数上加入 $\lambda\log(1+100\sum_j w_j P_{vj})$。当 $H>0$ 时，$w_j=2^{-a_j/H}$，$a_j$ 为距最近一次交互的位置数。$H=0$ 表示不衰减。比例 100 使 0.01 的共引强度映射到 $\log 2$。
+[CoCRAFT](Models/CoCRAFT/model.py) 在 softmax 前对有效位置加入 $\beta\log(1+100P_{vj})$，在最终分数上加入 $\lambda\log(1+100\sum_j w_j P_{vj})$。当 $H>0$ 时， $w_j=2^{-a_j/H}$， $a_j$ 为距最近一次交互的位置数。 $H=0$ 表示不衰减。比例 100 使 0.01 的共引强度映射到 $\log 2$。
 
-[验证选择](Models/CoCRAFT/selection.py) 在首个测试时刻之前等距采样至多 16,384 条验证查询。每条从训练目的节点中抽取 100 个互异负例并排除正例。比较 294 组配置，按验证 MRR 选择 $\beta,\lambda,H$。主实验中，Taobao、Yelp、YouTube 和 Patent 对应的三元组分别为 $(1,4,4)$、$(0,1,4)$、$(0,1,16)$ 和 $(2,8,0)$。
+[验证选择](Models/CoCRAFT/selection.py) 在首个测试时刻之前等距采样至多 16,384 条验证查询。每条从训练目的节点中抽取 100 个互异负例并排除正例。比较 294 组配置，按验证 MRR 选择 $\beta,\lambda,H$。主实验中，Taobao、Yelp、YouTube 和 Patent 对应的三元组分别为 $(1,4,4)$、 $(0,1,4)$、 $(0,1,16)$ 和 $(2,8,0)$。
 
 ## 测试
 
