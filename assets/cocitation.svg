@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="900" height="274"
+     viewBox="0 0 900 274" role="img" aria-labelledby="title desc">
+  <title id="title">时序图中的共引结构</title>
+  <desc id="desc">虚线表示时刻 t 待预测的有向边 u 到 v。源节点 u 曾与历史邻居 h_j 交互，方向不限。共同来源 x 同时指向 h_j 和 v，且 x 不等于 u。当 h_j 与 v 不同时，C_vj 是这两个节点的共同来源数。</desc>
+  <style>
+    text {
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      font-size: 20px;
+      text-anchor: middle;
+      fill: #213854;
+    }
+    .math { font-family: "Times New Roman", "Liberation Serif", serif; font-style: italic; }
+    .symbol { font-size: 42px; }
+    .sub { font-size: 25px; }
+    .small { font-size: 17px; fill: #536983; }
+    .green { fill: #007569; }
+    .white { fill: white; }
+  </style>
+  <rect width="900" height="274" rx="15" fill="#f8fafc"/>
+
+  <!-- The query is separate from the three observed edges. -->
+  <g fill="none" stroke="#c2601c" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="9 9">
+    <path d="M90 95 V77 Q90 36 131 36 H354"/>
+    <path d="M546 36 H769 Q810 36 810 77 V82"/>
+  </g>
+  <path d="M801 77 L810 96 L819 77 Z" fill="#c2601c"/>
+  <text x="450" y="43" style="fill:#a74710">时刻 <tspan class="math" style="font-size:24px">t</tspan> 的待预测边</text>
+
+  <!-- History keeps both incoming and outgoing interactions. -->
+  <path d="M127 136 H293" stroke="#6a8098" stroke-width="3.5"/>
+  <text x="210" y="120">历史交互</text>
+  <text x="210" y="166" class="small">方向不限</text>
+
+  <!-- Both directed edges start at the same source x. -->
+  <text x="570" y="80" class="math green" style="font-size:24px">x ≠ u</text>
+  <path d="M383 136 H534 M606 136 H757" stroke="#048578" stroke-width="4"/>
+  <path d="M371 136 L391 127 V145 Z M769 136 L749 127 V145 Z" fill="#048578"/>
+  <g stroke-width="3">
+    <circle cx="90" cy="136" r="36" fill="#234673" stroke="#234673"/>
+    <circle cx="330" cy="136" r="36" fill="#ffffff" stroke="#34567f"/>
+    <circle cx="570" cy="136" r="36" fill="#007569" stroke="#007569"/>
+    <circle cx="810" cy="136" r="36" fill="#ffffff" stroke="#34567f"/>
+  </g>
+  <g>
+    <text x="89" y="147" class="math symbol white">u</text>
+    <text x="328" y="146" class="math symbol">h<tspan class="sub" dy="9">j</tspan></text>
+    <text x="569" y="147" class="math symbol white">x</text>
+    <text x="809" y="147" class="math symbol">v</text>
+    <text x="90" y="208">源节点</text>
+    <text x="330" y="208">历史邻居</text>
+    <text x="570" y="208" class="green">共同来源</text>
+    <text x="810" y="208">候选目标</text>
+  </g>
+
+  <!-- The count is indexed by the candidate and the history position. -->
+  <path d="M330 225 V231 Q330 241 340 241 H436 M704 241 H800 Q810 241 810 231 V225"
+        stroke="#67aaa3" stroke-width="2" fill="none"/>
+  <text x="570" y="248" class="green"><tspan class="math" style="font-size:26px">C<tspan dy="5" style="font-size:17px">vj</tspan></tspan><tspan dy="-5"> = 共同来源数（去重）</tspan></text>
+</svg>
