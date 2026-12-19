@@ -1,0 +1,54 @@
+{
+  "YouTube": {
+    "train": 2730407,
+    "dev": 324756,
+    "test": 232865,
+    "history": 0,
+    "first_test": 1184104800,
+    "train_sha": "6f85f6f294e45170e38be2f83bb0856570683225426c650899c0bebfcb17a2d7",
+    "dev_sha": "f5837da5ab5196025a41d0e9eba68ebc4faf344ac6c045357c899803fe26e4c6",
+    "events_sha": "9467afeb15d456006122f074ba6972b56f8ed8e0fd1866cc16c3c6c8b33681cf",
+    "rows_sha": "8ddfe2f6283a058dcf596166e7b92eefb5192891c415ecebfdf093ca26a39ac5",
+    "ns_sha": "43f3c909f7e612debe4a5b04291763c52177a56283a2fe5f557968706cdf01dd",
+    "csv_sha": "2fa565f05474e79fe13d567f7ff2ffa70a1097c2eaace9c773ec5968dc5ee1ee"
+  },
+  "Patent": {
+    "train": 9096058,
+    "dev": 5476,
+    "test": 683323,
+    "history": 10113,
+    "first_test": 847728000,
+    "train_sha": "38af6316c4cc43f882dc7c5870ff76b4b786a55d7d57ff2c359f687a4f3223b3",
+    "dev_sha": "26fe5ae73d09f5b7493673d014044878618ea2a7600146bed650964d8d1d8c9f",
+    "events_sha": "28de85f9be3f45d0a61d2f7f85ad203ba9df8fb4286fcb60d3dbc92413140e69",
+    "rows_sha": "f40646c91d8bc3345e4dbc09c884d95a4c36237b018c7c5f937248d3d68440fe",
+    "ns_sha": "0d811067a4ae6df8f33a21f5a0848e7cee2ee4ac4f6a5c2ce8f6253c2c9b82f7",
+    "csv_sha": "edeae4dcd730567818f2472128520b097b5d9fcf925143503b24c7010ee6dca7"
+  },
+  "Yelp": {
+    "train": 17025551,
+    "dev": 1702388,
+    "test": 1032354,
+    "history": 0,
+    "first_test": 1552762287,
+    "train_sha": "182dca1e51f9ba9578bdbd24d79e87cfe95a7ab64086c536b8ad3d38fdf1fe63",
+    "dev_sha": "7b6dbe111c35d3e256fccc8e9f9bacb54340b96a0477c5d31a046d39e1fe0655",
+    "events_sha": "92c6e359344fbfd285a8d494acd31c5ffcc5ebddcffcaa153129a698c29d995a",
+    "rows_sha": "f2411e675a7f87c41c1ad7d52ca34e0398b857a6a84ed4117ca655a8d0bcab63",
+    "ns_sha": "9b56a33a76fc6ce5a2e8dd3ddfd405f68a2a1f4ba3e4ea58fce3dbd55fad8609",
+    "csv_sha": "47fd660a22eb1bc179b8334ad304943c93ee47cb76b4defa690c3d226f7cfd34"
+  },
+  "Taobao": {
+    "train": 13981096,
+    "dev": 2466625,
+    "test": 2406071,
+    "history": 0,
+    "first_test": 1512303389,
+    "train_sha": "71b4369ebc4942efd2412c1fa2412372e8c7af7a43fc0ce96a8159ded3af3f6c",
+    "dev_sha": "389b56f824879734672599237797e21a2aebed093867c16e3172c2a0036c85e0",
+    "events_sha": "7804ce479209b372cf464c690cf50a54427f3ead23a98134111c2e552129202d",
+    "rows_sha": "28ae39b2b4c81a84787a4fa2454ace5a3b568ceaa2ceb5a622f0ec23d2ae0ce2",
+    "ns_sha": "d98857ccb40be23ebd03e3c4e9ad020ef7ce2ba96d82b5ec8f548186157f52d1",
+    "csv_sha": "14d9f4edbabb3acb67de471c36d55246ec23d243f1b456204eb61290fa4abf90"
+  }
+}

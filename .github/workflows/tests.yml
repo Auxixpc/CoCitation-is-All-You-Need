@@ -1,0 +1,32 @@
+name: Reproduction checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install CPU dependencies
+        run: python -m pip install -r requirements-cpu.txt
+      - name: Check the source and experiment manifests
+        run: |
+          python -m compileall -q Models scripts tests run.py reproduce.py evaluate.py verify.py
+          python verify.py
+          python reproduce.py main --dry-run
+      - name: Exercise synthetic tests without training data
+        run: |
+          python -m unittest discover -s tests -p test_reproduction.py -v
+          python -m unittest discover -s tests -p test_replay.py -v
+          python -m unittest discover -s tests -p test_cocitation_count.py -v

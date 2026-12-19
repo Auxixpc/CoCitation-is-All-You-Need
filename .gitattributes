@@ -1,0 +1,2 @@
+# Keep hashes of the model source stable on Windows and Linux.
+* text=auto eol=lf
